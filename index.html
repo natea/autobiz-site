@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autobiz</title>
+<meta name="description" content="A small business that largely runs itself: open source tools we host, one customer ID linking them, and AI agents doing the work.">
+<meta property="og:title" content="Autobiz">
+<meta property="og:description" content="A small business that largely runs itself, on open source software we host ourselves.">
+<meta property="og:image" content="https://natea.github.io/autobiz-site/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff4b1f'/%3E%3Cpath d='M8 25 16 7l8 18M11 19h10' fill='none' stroke='%2313201c' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Bricolage;src:url(fonts/bricolage.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:SplineMono;src:url(fonts/spline-mono.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{color-scheme:light;--bg:#e7ece9;--ink:#13201c;--card:#fbfcfb;--line:#c3cdc8;--muted:#4f5e58;--id:#ff4b1f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Bricolage,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(56px,8vw,112px) max(5vw,20px)}
+.in{max-width:1180px;margin:auto}
+h1,h2{margin:0;font-weight:700;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(44px,8vw,104px);max-width:11ch}
+h2{font-size:clamp(34px,4.6vw,60px)}
+h3{margin:0;font-size:20px;line-height:1.3}
+p{margin:0;max-width:62ch}
+.lead{font-size:clamp(18px,1.7vw,22px);line-height:1.45;max-width:46ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+.hero{background:#cddbd3;padding-top:28px;padding-bottom:clamp(150px,24vw,330px)}
+.name{font-weight:700;font-size:24px;letter-spacing:-.02em}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px;align-items:end;margin-top:clamp(40px,6vw,84px)}
+.film{margin-top:calc(-1*clamp(110px,21vw,290px));padding-inline:max(5vw,20px)}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;background:var(--line);border:1px solid var(--line)}
+.film p{margin-top:14px;color:var(--muted);font-size:15px}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 64px;align-items:end}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);margin-top:48px;align-items:center}
+.card{background:var(--card);border-radius:16px;padding:20px 24px}
+.card header{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:15px}
+.card header b{color:var(--ink)}
+.who{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:8px 0 10px;overflow-wrap:anywhere}
+.id{display:inline-block;font:500 15px/1 SplineMono,monospace;background:var(--id);padding:7px 9px;border-radius:6px}
+.stack{display:grid;gap:14px}
+.demo svg{width:100%;height:100%;display:block}
+.demo path{fill:none;stroke:var(--id);stroke-width:4;vector-effect:non-scaling-stroke}
+label{display:block;font-size:15px;color:var(--muted);margin:14px 0 6px}
+input{width:100%;font:700 24px/1.2 Bricolage,system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:10px;padding:10px 12px;margin-bottom:16px}
+.note{margin-top:18px;font-size:15px;color:var(--muted)}
+
+.tools{background:var(--card)}
+dl{margin:44px 0 0;border-top:2px solid var(--ink)}
+dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.6fr);gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+dt{font-size:clamp(22px,2.4vw,30px);font-weight:700;letter-spacing:-.025em;line-height:1.2}
+dd{margin:0}
+dd:last-child{color:var(--muted)}
+
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:44px}
+.rules div{border-top:2px solid var(--ink);padding-top:16px}
+.rules p{margin-top:6px}
+
+.cost{background:var(--ink);color:var(--bg)}
+.big{font-size:clamp(88px,19vw,250px);font-weight:700;letter-spacing:-.05em;line-height:.95;white-space:nowrap}
+.cost .big{letter-spacing:0}
+.cost .two{margin-top:36px;align-items:start}
+.cost .dim{color:#a9b8b1}
+.state .big{font-size:clamp(88px,15vw,190px)}
+footer{padding:28px max(5vw,20px);border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+@media(max-width:760px){
+.hero .top,.two,.rules{grid-template-columns:minmax(0,1fr)}
+.demo{grid-template-columns:minmax(0,1fr)}
+.demo svg{display:none}.demo .stack{margin-top:14px;padding-left:18px;border-left:4px solid var(--id)}
+dl div{grid-template-columns:minmax(0,1fr) auto}dd:last-child{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="in">
+  <div class="name">Autobiz</div>
+  <div class="top">
+    <h1>A small business that largely runs itself.</h1>
+    <p class="lead">Open source tools we host ourselves, one customer ID linking them, and AI agents doing the work.</p>
+  </div>
+</div></header>
+<main>
+<section class="film" aria-label="Explainer video"><div class="in">
+  <video controls playsinline preload="metadata" poster="poster.jpg" width="1920" height="1080" src="autobiz.mp4">
+    <a href="autobiz.mp4">Download the video</a>
+  </video>
+  <p>What we're building and why, in 91 seconds. Captions are on screen.</p>
+</div></section>
+
+<section class="band"><div class="in">
+  <div class="two">
+    <h2>One customer, one ID.</h2>
+    <p class="lead">Most business apps keep their own version of each customer. The part we write is the glue that links them. Change the name below to see what follows.</p>
+  </div>
+  <div class="demo">
+    <div class="card">
+      <header><b>Twenty</b><span>customers</span></header>
+      <label for="cust">Customer name</label>
+      <input id="cust" value="Ana Ruiz" maxlength="40" autocomplete="off" spellcheck="false">
+      <span class="id">7f3a-c91e</span>
+    </div>
+    <svg viewBox="0 0 120 420" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210C70 210 50 66 120 66M0 210H120M0 210C70 210 50 354 120 354"/></svg>
+    <div class="stack" aria-live="polite">
+      <div class="card"><header><b>Chatwoot</b><span>support</span></header><div class="who" data-n>Ana Ruiz</div><span class="id">7f3a-c91e</span></div>
+      <div class="card"><header><b>Ghost</b><span>newsletter</span></header><div class="who" data-n>Ana Ruiz</div><span class="id">7f3a-c91e</span></div>
+      <div class="card"><header><b>Stripe</b><span>billing</span></header><div class="who">Ruiz Studio</div><span class="id">7f3a-c91e</span></div>
+    </div>
+  </div>
+  <p class="note">A made-up customer. Stripe bills the company, so a person's new name doesn't change it.</p>
+</div></section>
+
+<section class="band tools"><div class="in">
+  <h2>Each job gets a tool that already exists.</h2>
+  <dl>
+    <div><dt>Twenty</dt><dd>Customers</dd><dd>Holds the one record everything else links to.</dd></div>
+    <div><dt>Chatwoot</dt><dd>Support</dd><dd>Conversations show up on the customer's record.</dd></div>
+    <div><dt>Ghost</dt><dd>Newsletter</dd><dd>Unsubscribe here and the customer record knows.</dd></div>
+    <div><dt>Paperclip</dt><dd>Agent limits</dd><dd>Sets what each agent may spend and what needs a yes.</dd></div>
+    <div><dt>Metabase</dt><dd>Numbers</dd><dd>Being added now.</dd></div>
+    <div><dt>ERPNext</dt><dd>Books</dd><dd>Being added now.</dd></div>
+  </dl>
+  <p class="note">All six are open source. Card payments go through Stripe, which is a paid service.</p>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Agents do the work. People keep the say.</h2>
+  <div class="rules">
+    <div><h3>They answer customers</h3><p>A customer writes in. An agent replies and leaves a note on their record.</p></div>
+    <div><h3>They stop at a budget</h3><p>When an agent reaches its spending cap it is paused, and it can't raise the cap itself.</p></div>
+    <div><h3>They wait for a yes</h3><p>If a customer's email address changes in one tool, a person approves it before it spreads.</p></div>
+  </div>
+</div></section>
+
+<section class="band cost"><div class="in">
+  <h2>What a task costs</h2>
+  <div class="big" role="img" aria-label="Less than half a cent">&lt;½¢</div>
+  <div class="two">
+    <p class="lead">of electricity for each task in our tests. The AI model runs on a machine we already own, and the open source tools have no license fees for our use.</p>
+    <p class="dim">We still pay for the machine, payment fees and some cloud hosting.</p>
+  </div>
+</div></section>
+
+<section class="band state"><div class="in two">
+  <div><h2>Where it stands</h2><div class="big">11/11</div></div>
+  <div><p class="lead">end-to-end tests passed on the first version: customers, support, newsletter and billing, all in step.</p>
+  <p class="note">Run on 8 December 2026 with test customers and Stripe's sandbox. Our own company goes first. If it holds up, any small business could run this way.</p></div>
+</div></section>
+</main>
+<footer><div class="in">Autobiz, December 2026</div></footer>
+<script>
+{const i=document.getElementById("cust"),f=()=>document.querySelectorAll("[data-n]").forEach(e=>e.textContent=i.value.trim()||"No name");i.addEventListener("input",f);f()}
+</script>
+</body>
+</html>
